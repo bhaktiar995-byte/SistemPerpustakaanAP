@@ -1,3 +1,7 @@
+package perpustakaan.algoritma;
+
+import perpustakaan.model.Buku;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -11,7 +15,7 @@ public class Search {
         }
         String kataKunci = keyword.toLowerCase();
         for (Buku b : list) {
-            if (b.judul.toLowerCase().contains(kataKunci)) {
+            if (b.getJudul().toLowerCase().contains(kataKunci)) {
                 hasil.add(b);
             }
         }
@@ -27,7 +31,7 @@ public class Search {
         int high = sortedList.size() - 1;
         while (low <= high) {
             int mid = (low + high) / 2;
-            int midId = sortedList.get(mid).id;
+            int midId = sortedList.get(mid).getId();
             if (midId == targetId) {
                 return mid;
             } else if (midId < targetId) {

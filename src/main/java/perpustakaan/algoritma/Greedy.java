@@ -1,3 +1,8 @@
+package perpustakaan.algoritma;
+
+import perpustakaan.model.Buku;
+import perpustakaan.tampilan.Format;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -11,9 +16,9 @@ public class Greedy {
         int totalHalaman = 0;
 
         for (Buku b : urut) {
-            if (totalHalaman + b.halaman <= batasHalaman) {
+            if (totalHalaman + b.getHalaman() <= batasHalaman) {
                 terpilih.add(b);
-                totalHalaman += b.halaman;
+                totalHalaman += b.getHalaman();
             }
         }
 

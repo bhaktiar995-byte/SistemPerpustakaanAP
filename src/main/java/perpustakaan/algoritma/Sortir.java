@@ -1,3 +1,7 @@
+package perpustakaan.algoritma;
+
+import perpustakaan.model.Buku;
+
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -27,7 +31,7 @@ public class Sortir {
         int j = mid + 1;
 
         while (i <= mid && j <= right) {
-            if (list.get(i).tahun <= list.get(j).tahun) {
+            if (list.get(i).getTahun() <= list.get(j).getTahun()) {
                 temp.add(list.get(i++));
             } else {
                 temp.add(list.get(j++));
@@ -47,11 +51,11 @@ public class Sortir {
 
     // ---------- INSERTION SORT ----------
     public static void insertionSortById(List<Buku> list) {
-        insertionSort(list, Comparator.comparingInt(b -> b.id));
+        insertionSort(list, Comparator.comparingInt(b -> b.getId()));
     }
 
     public static void insertionSortByHalaman(List<Buku> list) {
-        insertionSort(list, Comparator.comparingInt(b -> b.halaman));
+        insertionSort(list, Comparator.comparingInt(b -> b.getHalaman()));
     }
 
     private static void insertionSort(List<Buku> list, Comparator<Buku> comparator) {

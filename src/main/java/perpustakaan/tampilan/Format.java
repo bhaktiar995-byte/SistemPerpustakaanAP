@@ -1,3 +1,7 @@
+package perpustakaan.tampilan;
+
+import perpustakaan.model.Buku;
+
 import java.util.List;
 import java.util.Map;
 
@@ -6,11 +10,6 @@ public class Format {
             "------------------------------------------------------------------------------------------------";
     private static final String GARIS_MENU =
             "==============================================";
-
-    public static String formatBuku(Buku buku) {
-        return String.format("[%d] %-26s | %-22s | %-17s | %d | %3d hal",
-                buku.id, buku.judul, buku.penulis, buku.kategori, buku.tahun, buku.halaman);
-    }
 
     public static void tampilkanHeaderMenu() {
         System.out.println("\n" + GARIS_MENU);

@@ -1,3 +1,14 @@
+package perpustakaan;
+
+import perpustakaan.algoritma.BST;
+import perpustakaan.algoritma.Greedy;
+import perpustakaan.algoritma.Huffman;
+import perpustakaan.algoritma.Search;
+import perpustakaan.algoritma.Sortir;
+import perpustakaan.data.DataBuku;
+import perpustakaan.model.Buku;
+import perpustakaan.tampilan.Format;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -46,7 +57,7 @@ public class App {
                     System.out.print("Masukkan ID Buku yang dicari: ");
                     int targetId = bacaInt();
                     List<Buku> sorted = new ArrayList<>(daftarBuku);
-                    Sortir.insertionSortById(sorted); 
+                    Sortir.insertionSortById(sorted);
                     int idx = Search.binarySearchById(sorted, targetId);
                     if (idx != -1) {
                         System.out.println("Buku ditemukan: " + sorted.get(idx));
@@ -65,7 +76,7 @@ public class App {
                     int idHuff = bacaInt();
                     Buku b = bst.search(idHuff);
                     if (b != null) {
-                        new Huffman().buildAndEncode(b.judul);
+                        new Huffman().buildAndEncode(b.getJudul());
                     } else {
                         System.out.println("ID tidak ditemukan. Menggunakan teks input manual:");
                         System.out.print("Masukkan teks: ");

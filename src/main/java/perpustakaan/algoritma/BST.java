@@ -1,3 +1,7 @@
+package perpustakaan.algoritma;
+
+import perpustakaan.model.Buku;
+
 import java.util.List;
 
 public class BST {
@@ -27,9 +31,9 @@ public class BST {
         if (node == null) {
             return new Node(data);
         }
-        if (data.id < node.data.id) {
+        if (data.getId() < node.data.getId()) {
             node.left = insertRec(node.left, data);
-        } else if (data.id > node.data.id) {
+        } else if (data.getId() > node.data.getId()) {
             node.right = insertRec(node.right, data);
         }
         return node;
@@ -39,10 +43,10 @@ public class BST {
     public Buku search(int id) {
         Node curr = root;
         while (curr != null) {
-            if (id == curr.data.id) {
+            if (id == curr.data.getId()) {
                 return curr.data;
             }
-            curr = (id < curr.data.id) ? curr.left : curr.right;
+            curr = (id < curr.data.getId()) ? curr.left : curr.right;
         }
         return null;
     }
@@ -65,7 +69,7 @@ public class BST {
         Node curr = root;
         Node pred = null;
         while (curr != null) {
-            if (id > curr.data.id) {
+            if (id > curr.data.getId()) {
                 pred = curr;
                 curr = curr.right;
             } else {
@@ -80,7 +84,7 @@ public class BST {
         Node curr = root;
         Node succ = null;
         while (curr != null) {
-            if (id < curr.data.id) {
+            if (id < curr.data.getId()) {
                 succ = curr;
                 curr = curr.left;
             } else {

@@ -1,3 +1,7 @@
+package perpustakaan.data;
+
+import perpustakaan.model.Buku;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
