@@ -1,4 +1,4 @@
-package perpustakaan;
+ package perpustakaan;
 
 import perpustakaan.algoritma.BST;
 import perpustakaan.algoritma.Greedy;

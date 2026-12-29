@@ -104,5 +104,5 @@ Semua kode Java ada di `src/perpustakaan/`.
 | :---: | --- | --- |
 | 1 | [Habib Riziq Alfaruq] | [202510370110117] |
 | 2 | [Aditya Yusuf Bakhtiar] | [202510370110120] |
-| 3 | [Muhammad Muslim Noor Asufie] | [202510370110124] |
-| 4 | [David Agil Firmansyah] | [202510370110122] |
+| 3 | [David Agil Firmansyah] | [202510370110122] |
+| 4 | [Muhammad Muslim Noor Asufie] | [202510370110124] |
