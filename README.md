@@ -21,14 +21,14 @@ Dari folder utama proyek, kompilasi lalu jalankan aplikasi.
 **macOS, Linux, atau Git Bash**
 
 ```sh
-javac --release 17 -encoding UTF-8 -d out $(find src/main/java -name '*.java')
+javac --release 17 -encoding UTF-8 -d out $(find src -name '*.java')
 java -cp out perpustakaan.App
 ```
 
 **Windows PowerShell**
 
 ```powershell
-$sumber = Get-ChildItem -Path src/main/java -Recurse -Filter *.java -File |
+$sumber = Get-ChildItem -Path src -Recurse -Filter *.java -File |
     Select-Object -ExpandProperty FullName
 javac --release 17 -encoding UTF-8 -d out $sumber
 java -cp out perpustakaan.App
@@ -77,15 +77,15 @@ Angka 92 bit adalah panjang kode untuk teks tersebut. Ukuran tabel kode Huffman 
 
 ## Struktur proyek
 
-Semua kode Java ada di `src/main/java/perpustakaan/`.
+Semua kode Java ada di `src/perpustakaan/`.
 
 | Lokasi | Isi |
 | --- | --- |
-| [`App.java`](src/main/java/perpustakaan/App.java) | Titik masuk aplikasi, pembacaan input, dan alur menu. |
-| [`model/`](src/main/java/perpustakaan/model) | Model `Buku` dan atributnya. |
-| [`data/`](src/main/java/perpustakaan/data) | Data awal katalog di `DataBuku.java`. |
-| [`algoritma/`](src/main/java/perpustakaan/algoritma) | Implementasi pengurutan, pencarian, BST, greedy, dan Huffman. |
-| [`tampilan/`](src/main/java/perpustakaan/tampilan) | Format menu dan hasil yang ditampilkan di konsol. |
+| [`App.java`](src/perpustakaan/App.java) | Titik masuk aplikasi, pembacaan input, dan alur menu. |
+| [`model/`](src/perpustakaan/model) | Model `Buku` dan atributnya. |
+| [`data/`](src/perpustakaan/data) | Data awal katalog di `DataBuku.java`. |
+| [`algoritma/`](src/perpustakaan/algoritma) | Implementasi pengurutan, pencarian, BST, greedy, dan Huffman. |
+| [`tampilan/`](src/perpustakaan/tampilan) | Format menu dan hasil yang ditampilkan di konsol. |
 
 ## Identitas kelompok
 
