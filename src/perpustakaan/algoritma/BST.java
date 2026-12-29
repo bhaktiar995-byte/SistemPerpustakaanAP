@@ -31,6 +31,7 @@ public class BST {
         if (node == null) {
             return new Node(data);
         }
+        // ID lebih kecil masuk ke kiri, ID lebih besar ke kanan. ID sama diabaikan.
         if (data.getId() < node.data.getId()) {
             node.left = insertRec(node.left, data);
         } else if (data.getId() > node.data.getId()) {
@@ -39,7 +40,7 @@ public class BST {
         return node;
     }
 
-    // 1. Search pada BST
+    // Mulai dari akar dan pilih cabang berdasarkan perbandingan ID.
     public Buku search(int id) {
         Node curr = root;
         while (curr != null) {
@@ -51,7 +52,7 @@ public class BST {
         return null;
     }
 
-    // 2. Inorder Traversal pada BST
+    // Kunjungi kiri, node saat ini, lalu kanan untuk mencetak ID secara menaik.
     public void inorder() {
         inorderRec(root);
     }
@@ -70,6 +71,7 @@ public class BST {
         Node pred = null;
         while (curr != null) {
             if (id > curr.data.getId()) {
+                // Simpan kandidat yang lebih kecil, lalu cari kandidat lebih besar di kanan.
                 pred = curr;
                 curr = curr.right;
             } else {
@@ -85,6 +87,7 @@ public class BST {
         Node succ = null;
         while (curr != null) {
             if (id < curr.data.getId()) {
+                // Simpan kandidat yang lebih besar, lalu cari kandidat lebih kecil di kiri.
                 succ = curr;
                 curr = curr.left;
             } else {

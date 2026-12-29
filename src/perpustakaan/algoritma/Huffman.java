@@ -40,22 +40,24 @@ public class Huffman {
         }
         codeMap.clear();
 
-        // Hitung frekuensi karakter
+        // Hitung jumlah kemunculan setiap karakter untuk menjadi bobot daun.
         Map<Character, Integer> freqMap = new HashMap<>();
         for (char c : text.toCharArray()) {
             freqMap.put(c, freqMap.getOrDefault(c, 0) + 1);
         }
 
-        // Bangun Min-Heap / PriorityQueue untuk Pohon Huffman
+        // Antrean prioritas menempatkan simpul dengan frekuensi terkecil di depan.
         PriorityQueue<Node> pq = new PriorityQueue<>();
         for (Map.Entry<Character, Integer> entry : freqMap.entrySet()) {
             pq.add(new Node(entry.getKey(), entry.getValue()));
         }
 
+        // Jika hanya ada satu jenis karakter, beri kode 0 agar hasil berisi bit.
         if (pq.size() == 1) {
             Node only = pq.poll();
             codeMap.put(only.ch, "0");
         } else {
+            // Gabungkan dua simpul teringan sampai tersisa satu akar.
             while (pq.size() > 1) {
                 Node left = pq.poll();
                 Node right = pq.poll();
@@ -65,7 +67,7 @@ public class Huffman {
             generateCodes(pq.peek(), "");
         }
 
-        // Encoding teks
+        // Ganti tiap karakter dengan kode bit dari tabel yang sudah dibentuk.
         StringBuilder encoded = new StringBuilder();
         for (char c : text.toCharArray()) {
             encoded.append(codeMap.get(c));
@@ -82,6 +84,7 @@ public class Huffman {
             codeMap.put(node.ch, code);
             return;
         }
+        // Jalur kiri menambah 0 dan jalur kanan menambah 1 pada kode.
         generateCodes(node.left, code + "0");
         generateCodes(node.right, code + "1");
     }
