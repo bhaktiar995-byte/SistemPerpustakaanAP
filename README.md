@@ -36,6 +36,10 @@ java -cp out perpustakaan.App
 
 Ketik nomor menu lalu tekan **Enter**. Pilih `0` untuk keluar.
 
+## Tampilan menu utama
+
+![Tampilan menu utama Sistem Perpustakaan AP dengan pilihan 1–8 dan 0 untuk keluar](docs/images/menu-utama.png)
+
 ## Panduan menu
 
 | Menu | Fitur | Cara menggunakan |
